@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectT</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#29303d;color:#fff;font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#29303d;padding:16px}
+#bar{width:min(320px,70vw);height:8px;border-radius:4px;background:#465064;overflow:hidden}
+#fill{width:0;height:100%;background:#f2bf40}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><div id="text">불러오는 중…</div><div id="bar"><div id="fill"></div></div></div>
+<script src="Build/92dccbba925e3197a384b6557fcfa374.loader.js"></script>
+<script>
+const canvas = document.getElementById('unity-canvas'), load = document.getElementById('load'), text = document.getElementById('text');
+const fail = message => { if (!load.isConnected) document.body.append(load); text.textContent = '실행하지 못했습니다: ' + message; };
+// 가운데 버튼을 누르면 브라우저가 자동 스크롤을 시작해 카메라 이동을 가로챈다
+canvas.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+// Tab은 다음 부대 선택에 쓰므로 초점이 주소창으로 넘어가지 않게 한다
+addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
+if (!document.createElement('canvas').getContext('webgl2')) fail('이 브라우저에서 WebGL 2를 쓸 수 없습니다.');
+else createUnityInstance(canvas, {
+  arguments: [],
+  dataUrl: 'Build/7081132b688b06015f7fc2fc797aee24.data.unityweb',
+  frameworkUrl: 'Build/b22afbea603d915f2b0828b576e5cd44.framework.js.unityweb',
+  codeUrl: 'Build/55a96ed07859cd4b93abe01c00c41113.wasm.unityweb',
+  streamingAssetsUrl: 'StreamingAssets',
+  companyName: "DefaultCompany",
+  productName: "ProjectT",
+  productVersion: "0.1.0",
+  showBanner: (message, type) => { if (type === 'error') fail(message); else console.warn(message); }
+}, progress => { document.getElementById('fill').style.width = progress * 100 + '%'; })
+  .then(instance => { window.unityInstance = instance; load.remove(); canvas.focus(); }, fail);
+</script>
+</body>
+</html>
