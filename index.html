@@ -15,7 +15,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><div id="text">불러오는 중…</div><div id="bar"><div id="fill"></div></div></div>
-<script src="Build/f5f84abeaffc178e78810c2f3d7e6f04.loader.js"></script>
+<script src="Build/d87fa841762da03a4efeb386473687ca.loader.js"></script>
 <script>
 const canvas = document.getElementById('unity-canvas'), load = document.getElementById('load'), text = document.getElementById('text');
 const fail = message => { if (!load.isConnected) document.body.append(load); text.textContent = '실행하지 못했습니다: ' + message; };
@@ -26,9 +26,9 @@ addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
 if (!document.createElement('canvas').getContext('webgl2')) fail('이 브라우저에서 WebGL 2를 쓸 수 없습니다.');
 else createUnityInstance(canvas, {
   arguments: [],
-  dataUrl: 'Build/bc3d649c2027408674a8d942f8b38974.data.unityweb',
+  dataUrl: 'Build/f93d438052802fb7df20e9989bc875fc.data.unityweb',
   frameworkUrl: 'Build/1a9fa02203c97d3e6e661e58a971a320.framework.js.unityweb',
-  codeUrl: 'Build/dfd044ac900507b2ca1f6d7aa7842d04.wasm.unityweb',
+  codeUrl: 'Build/79da8e18560790ca59a6475b9f5c9660.wasm.unityweb',
   streamingAssetsUrl: 'StreamingAssets',
   companyName: "DefaultCompany",
   productName: "ProjectT",
